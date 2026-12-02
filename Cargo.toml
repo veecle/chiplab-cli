@@ -26,7 +26,7 @@ futures-util = { version = "=0.3.34", default-features = false, features = [
   "alloc"
 ] }
 http-body-util = { version = "=0.1.5", default-features = false }
-hyper = { version = "=1.12.0", default-features = false }
+hyper = { version = "=1.13.0", default-features = false }
 hyper-util = { version = "=0.1.21", default-features = false }
 indicatif = { version = "=0.18.6", default-features = false, features = [
   "unicode-width"
