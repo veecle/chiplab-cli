@@ -35,8 +35,7 @@ pub fn screens(output: &[u8]) -> (Vec<String>, String) {
             .expect("splitting always yields at least one chunk");
         // A terminal's line discipline usually translates newlines for output, the parser doesn't.
         parser.process(chunk.replace('\n', "\r\n").as_bytes());
-        // Row by row, as indicatif pads its lines to the full width to end them, and `contents`
-        // joins a full row onto the next one as if it were wrapped.
+        // Row by row, as indicatif pads its lines to the full width to end them, and `contents` joins a full row onto the next one as if it were wrapped.
         let screen = (0..ROWS)
             .map(|row| render_row(parser.screen(), row))
             .collect::<Vec<_>>()

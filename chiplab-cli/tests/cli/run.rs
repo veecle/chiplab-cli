@@ -165,8 +165,7 @@ pub fn run(
         .transpose()?;
 
     let forwarded_environment = [
-        // HTTP client requires CA certs, nix-sandbox (and potentially other systems) locate
-        // them via these environment variables.
+        // HTTP client requires CA certs, nix-sandbox (and potentially other systems) locate them via these environment variables.
         "SSL_CERT_FILE",
         "SSL_CERT_DIR",
     ]

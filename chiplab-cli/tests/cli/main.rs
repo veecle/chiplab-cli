@@ -7,8 +7,8 @@
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
-// Shared with the binary. Only part of it is used here, and its unit tests don't run under this
-// harness.
+// Shared with the binary.
+// Only part of it is used here, and its unit tests don't run under this harness.
 #[allow(dead_code, unused_imports)]
 #[path = "../../src/error.rs"]
 mod error;
@@ -114,8 +114,7 @@ fn test(args_path: &Path) -> Result<String> {
 
     let terminal_expected = case_directory.join(TERMINAL_EXPECTED);
     if terminal_expected.exists() {
-        // Only how the output is shown differs, so replaying the exchanges just used, or recorded,
-        // is enough.
+        // Only how the output is shown differs, so replaying the exchanges just used, or recorded, is enough.
         let terminal_run = run(case_directory, &args, proxy::Mode::Replay, Stderr::Terminal)?;
         snapbox::Assert::new()
             .action_env(snapbox::assert::DEFAULT_ACTION_ENV)

@@ -286,8 +286,7 @@ async fn maybe_download_artifacts(
         return Ok(());
     }
 
-    // Report each failure in turn and keep going, so one failure doesn't stop the other artifacts
-    // from downloading.
+    // Report each failure in turn and keep going, so one failure doesn't stop the other artifacts from downloading.
     let mut failed = 0;
     let total = u64::try_from(artifacts.len()).expect("the artifact count fits in a `u64`");
     let download = progress.start_transfer(Action::Downloading, "artifacts", total);
