@@ -10,8 +10,7 @@
 
       nativeBuildInputs = previous.nativeBuildInputs ++ [pkgs.jq pkgs.makeWrapper];
 
-      # Cargo builds the binary alongside the test, but it goes unused in favour of the default package's, so the cases
-      # run against what's shipped rather than a build with the test dependencies' features.
+      # Cargo builds the binary alongside the test, but it goes unused in favour of the default package's, so the cases run against what's shipped rather than a build with the test dependencies' features.
       buildPhase = ''
         runHook preBuild
         cargo test --release --frozen --package chiplab-cli --test cli --no-run \
@@ -50,8 +49,7 @@
   in {
     packages.test-harness = test-harness;
 
-    # Runs the packaged harness over the packaged cases, replaying their exchanges, to check that it works outside of
-    # the build tree.
+    # Runs the packaged harness over the packaged cases, replaying their exchanges, to check that it works outside of the build tree.
     checks.test-harness =
       pkgs.runCommand "chiplab-cli-test-harness-check" {
         nativeBuildInputs = [pkgs.cacert];
