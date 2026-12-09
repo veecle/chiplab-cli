@@ -67,9 +67,9 @@ dependencies = [
 
 [[package]]
 name = "anstyle-svg"
-version = "1.1.1"
+version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ab68e0b71ea68eb6b399ffe1957f26330aeed91f5e578d442a1c2f3df69f6ec1"
+checksum = "6e3e8b164e88c171d1456855090e068fc0864844c6d0f550059eacf629d92ef1"
 dependencies = [
  "anstyle",
  "anstyle-lossy",
