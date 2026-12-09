@@ -13,7 +13,7 @@ publish = false
 
 # Direct dependencies use exact (`=`) versions so that every update to one comes through its own PR, see CONTRIBUTING.md.
 [workspace.dependencies]
-anstyle-svg = { version = "=1.1.1", default-features = false }
+anstyle-svg = { version = "=1.1.2", default-features = false }
 camino = { version = "=1.2.6", default-features = false }
 cap-std = { version = "=4.0.3", default-features = false, features = ["fs_utf8"] }
 chiplab-api = { path = "chiplab-api" }
