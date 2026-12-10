@@ -1,6 +1,7 @@
 # The release binaries must run without Nix, but a normal Nix build may link against libraries in `/nix/store`:
 #   - Linux: a separate build, linked fully statically against musl, so it runs on any Linux.
 #   - macOS: the normal build, which only links system libraries, checked to stay that way.
+#
 # See `.github/workflows/release.yaml`.
 {root, ...}: {
   perSystem = {

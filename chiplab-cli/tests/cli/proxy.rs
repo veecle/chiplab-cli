@@ -329,9 +329,7 @@ impl Upstream {
             // URLs are externalized first so the original URLs keep their real ids.
             for_each_string(&mut value, &mut |string| {
                 let is_url = string.starts_with("http://") || string.starts_with("https://");
-                // TODO: For now skip any URLs that point to Chiplab itself, there are not any used
-                // currently and it's not known whether these will be either requested or written to
-                // the output which would require different handling.
+                // TODO: For now skip any URLs that point to Chiplab itself, there are not any used currently and it's not known whether these will be either requested or written to the output which would require different handling.
                 if is_url && !string.starts_with(&self.url) {
                     let count = self.external_counts.entry(hash).or_default();
                     let key = ExternalKey {
@@ -418,8 +416,7 @@ impl Ids {
                 }
                 let prefix = &captures[1];
                 let count = self.counts.entry(request).or_default();
-                // The suffix must start with `0`-`7` to be valid, and hex digits are within the
-                // TypeID alphabet.
+                // The suffix must start with `0`-`7` to be valid, and hex digits are within the TypeID alphabet.
                 let fake = format!("{prefix}_0{request}{count:09}");
                 *count += 1;
                 self.insert(RealId(real.to_owned()), FakeId(fake.clone()));
@@ -522,8 +519,7 @@ impl Proxy {
             let state = state.clone();
             move || {
                 let result = runtime.block_on(serve(listener, state, shutdown_received));
-                // Drops the connections that are still open, along with their references to the
-                // state.
+                // Drops the connections that are still open, along with their references to the state.
                 drop(runtime);
                 result
             }

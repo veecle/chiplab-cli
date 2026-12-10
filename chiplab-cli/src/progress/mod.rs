@@ -93,8 +93,8 @@ impl Progress {
     pub fn new() -> Result<Self> {
         let bar = match TestTerminal::from_env()? {
             Some(terminal) => {
-                // Colored as on a real terminal. Styles in the template follow stdout's setting
-                // when drawing to a custom terminal, so that needs enabling too.
+                // Colored as on a real terminal.
+                // Styles in the template follow stdout's setting when drawing to a custom terminal, so that needs enabling too.
                 console::set_colors_enabled_stderr(true);
                 console::set_colors_enabled(true);
                 ProgressBar::with_draw_target(
@@ -143,8 +143,7 @@ impl Progress {
         message: impl Into<String>,
         total: u64,
     ) -> Transfer<'_> {
-        // Neither changing the style nor the position draws, so they're drawn along with the
-        // action.
+        // Neither changing the style nor the position draws, so they're drawn along with the action.
         self.bar.set_style(transfer::style(total));
         let _ = self.bar.clone().with_position(0);
         self.show(action, message.into());
@@ -197,8 +196,7 @@ impl Progress {
     pub fn finish(&self) {
         match self.completed.take() {
             Some(completed) => {
-                // Changing the style doesn't draw, so the action in progress is replaced by the
-                // completed line in one go.
+                // Changing the style doesn't draw, so the action in progress is replaced by the completed line in one go.
                 self.bar.set_style(COMPLETED_STYLE.clone());
                 self.bar.finish_with_message(completed);
             }
