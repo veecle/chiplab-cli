@@ -18,15 +18,14 @@ The required dependencies should be minimal, and the toolchain itself is pinned 
 Some additional dev tools (e.g. formatters and linters used by the checks) may be needed; see the devshell and checks in [`flake.nix`](flake.nix) and [`nix/`](nix) for details.
 Editor support for the test suite fixtures needs `deno` on the editor's `PATH`, e.g. by starting the editor from the devshell.
 
-If you use [`jj`](https://jj-vcs.github.io/jj/), `nix run .#setup-jj-fix` configures `jj fix` in the repository with the same formatters the checks enforce.
-
 ## Style
 
 Code and docs follow the [Veecle style-guide](https://github.com/veecle/style-guide).
 
-Markdown files and Rust doc comments are written one sentence per line, which the `mdslw` and `mdslw-rust` checks enforce.
-Both tools are available in the devshell and included in the `jj fix` setup, so they can reflow existing text into that style.
-The changelog is the exception, see [Changelog](#changelog).
+The checks and formatters shared between Veecle repositories, including running the checks and setting up `jj fix`, are described in [veecle/utilities](https://github.com/veecle/utilities#readme).
+Besides those, this repository formats Rust with `rustfmt`, TOML with `tombi` and the test suite fixtures with `deno`, all of which are in the devshell and the `jj fix` setup.
+
+The changelog is exempt from the one sentence per line style, see [Changelog](#changelog).
 
 ## Testing
 
