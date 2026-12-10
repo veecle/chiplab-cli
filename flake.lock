@@ -96,11 +96,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796739268,
-        "narHash": "sha256-xt1vPgbL9yvlvNPWdlAnoKXIqQbe9/SNddpMspgJkJM=",
+        "lastModified": 1796919109,
+        "narHash": "sha256-bpKe2k53MdN4gUpUB5KlSe0XNVfW5zn+wB7MZrvw2Tc=",
         "owner": "veecle",
         "repo": "utilities",
-        "rev": "dbc42b138e7f109ae6cf2f32443e7596e20df89a",
+        "rev": "c51d32c72babb4bf97a093035483fda0045471e2",
         "type": "github"
       },
       "original": {
